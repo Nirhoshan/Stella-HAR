@@ -4,7 +4,7 @@ This study characterises the computational footprint, inference latency, memory 
 
 ## Setup
 
-**Datasets.** All experiments use two datasets with contrasting characteristics: MHEALTH (21 channels, 50 Hz, 4-second windows) and USC-HAD (6 channels, 100 Hz, 5-second windows). The pairing spans the extremes of practical wearable deployments: a rich multi-placement inertial suite versus a minimal single-IMU platform. Both use a 5-fold held-out evaluation protocol. Dataset details are in the [experimental setup](experimental_setup.md).
+**Datasets.** All experiments use two datasets with contrasting characteristics: MHEALTH (21 channels, 50 Hz, 4-second windows) and USC-HAD (6 channels, 100 Hz, 5-second windows). The pairing spans the extremes of practical wearable deployments: a rich multi-placement inertial suite versus a minimal single-IMU platform. MHEALTH use a 5-fold held-out evaluation protocol while USC-HAD use LOSO protocol. Dataset details are in the [experimental setup](experimental_setup.md).
 
 **Timing.** Unless stated otherwise, latency is the median (p50) of 200 isolated benchmark iterations preceded by 50 warm-up rounds, measured with CUDA events on GPU and high-resolution wall-clock time on CPU.
 

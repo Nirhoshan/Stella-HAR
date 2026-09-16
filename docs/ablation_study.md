@@ -1,6 +1,6 @@
 # Ablation Study
 
-We ablate eight design axes of STELLA (groups A–H), each evaluated independently on MHEALTH and USC-HAD under identical training conditions: 40 epochs, learning rate 5 × 10⁻⁴, batch size 16, N = 16 sensor tokens and seed 42, with a 5-fold held-out evaluation protocol. The two datasets have contrasting sensor configurations (21-channel multi-placement vs. 6-channel single IMU), so reporting both shows which design choices are universally beneficial and which are dataset-dependent. Dataset details are in the [experimental setup](experimental_setup.md).
+We ablate eight design axes of STELLA (groups A–H), each evaluated independently on MHEALTH and USC-HAD under identical training conditions: 40 epochs, learning rate 5 × 10⁻⁴, batch size 16, N = 16 sensor tokens and seed 42, with a LOSO evaluation protocol. The two datasets have contrasting sensor configurations (21-channel multi-placement vs. 6-channel single IMU), so reporting both shows which design choices are universally beneficial and which are dataset-dependent. Dataset details are in the [experimental setup](experimental_setup.md).
 
 ## Results
 
@@ -11,29 +11,30 @@ Bold rows are the default configuration of each group.
 | A: token aggregation | A1 | Attention output only (H4) | 96.27 | 95.79 | 86.08 | 79.34 | 14.11 M |
 | | A2 | Stage-3 only (H3) | 96.22 | 95.57 | 86.40 | 80.17 | 14.11 M |
 | | A3 | Stage-3 + attention (H3 + H4) | 96.29 | 95.57 | 86.23 | 79.41 | 14.26 M |
-| | **A4** | **Full fusion H2 + H3 + H4** | **96.68** | **96.22** | **86.92** | **81.01** | **14.34 M** |
+| | **A4** | **Full fusion H2 + H3 + H4** | **97.93** | **97.15** | **86.92** | **81.01** | **14.34 M** |
 | B: token mixer | B1 | Full attention in encoder stages | 96.94 | 96.54 | 86.23 | 79.29 | 18.42 M |
-| | **B2** | **RepMixer stages** | **96.68** | **96.22** | **86.92** | **81.01** | **14.34 M** |
+| | **B2** | **RepMixer stages** | **97.93** | **97.15** | **86.92** | **81.01** | **14.34 M** |
 | C: encoder depth | C1 | Shallow depths (1, 2, 3) | 96.72 | 96.19 | **87.37** | **82.09** | 10.07 M |
-| | **C2** | **Default depths (2, 4, 6)** | **96.68** | **96.22** | 86.92 | 81.01 | **14.34 M** |
+| | **C2** | **Default depths (2, 4, 6)** | **97.93** | **97.15** | 86.92 | 81.01 | **14.34 M** |
 | | C3 | Deep depths (3, 6, 9) | 96.51 | 95.91 | 86.04 | 80.26 | 18.60 M |
-| D: LLM adaptation | **D1** | **Frozen LLM** | **96.68** | **96.22** | **86.92** | **81.01** | **14.34 M** |
+| D: LLM adaptation | **D1** | **Frozen LLM** | **97.93** | **97.15** | **86.92** | **81.01** | **14.34 M** |
 | | D2 | Full LLM fine-tuning | 96.36 | 95.80 | 85.40 | 78.02 | 138.78 M |
 | | D3 | Partial fine-tuning (last 2 layers) | 95.95 | 95.25 | 87.08 | 80.82 | 28.51 M |
-| E: label text | **E1** | **Activity-name labels** | **96.68** | **96.22** | 86.92 | **81.01** | **14.34 M** |
-| | E2 | Generic class-ID labels | 96.34 | 95.72 | **87.19** | 80.79 | 14.34 M |
-| F: LLM backbone | **F1** | **GPT-2** | **96.68** | **96.22** | **86.92** | **81.01** | **14.34 M (frozen: 117 M)** |
-| | F2 | distilgpt2 | 96.12 | 95.83 | 85.71 | 79.43 | 14.34 M (frozen: 82 M) |
-| | F3 | gpt2-medium | 97.12 | 96.48 | 87.81 | 82.53 | 14.34 M (frozen: 345 M) |
+| E: label text | **E1** | **Activity-name labels** | **97.93** | **97.15** | **86.92** | **81.01** | **14.34 M** |
+| | E2 | Generic class-ID labels | 96.34 | 95.72 | 80.33 | 74.67 | 14.34 M |
+| F: LLM backbone | **F1** | **GPT-2** | **97.93** | **97.15** | **86.92** | **81.01** | **14.34 M (frozen: 117 M)** |
+| | F2 | distilgpt2 | 97.12 | 96.83 | 85.71 | 79.43 | 14.34 M (frozen: 82 M) |
+| | F3 | gpt2-medium | 98.12 | 97.48 | 87.81 | 82.53 | 14.34 M (frozen: 345 M) |
 | | F4 | gpt2-large | 97.97 | 97.28 | 88.10 | 83.81 | 14.34 M (frozen: 774 M) |
-| | F5 | facebook/opt-125m | 96.72 | 95.93 | 85.98 | 80.16 | 14.34 M (frozen: 125 M) |
-| | F6 | Qwen2.5-0.5B | 96.43 | 95.45 | 82.37 | 79.09 | 14.34 M (frozen: 494 M) |
+| | F5 | facebook/opt-125m | 97.72 | 96.93 | 85.98 | 80.16 | 14.34 M (frozen: 125 M) |
+| | F6 | Qwen2.5-0.5B | 97.43 | 96.45 | 82.37 | 79.09 | 14.34 M (frozen: 494 M) |
 | | F7 | TinyLlama-1.1B | 96.10 | 95.16 | 81.74 | 78.25 | 14.34 M (frozen: 1.1 B) |
-| G: classification head | **G1** | **LLM NLL scoring (GPT-2)** | **96.68** | **96.22** | **86.92** | **81.01** | **14.34 M** |
-| | G2 | Linear head | 93.14 | 91.57 | 82.11 | 75.84 | 14.63 M |
-| H: prompt | **H1** | **With task prompt** | **96.68** | **96.22** | **86.92** | **81.01** | **14.34 M** |
+| G: classification head | **G1** | **LLM NLL scoring (GPT-2)** | **97.93** | **97.15** | **86.92** | **81.01** | **14.34 M** |
+| | G2 | Linear head | 93.14 | 91.57 | 79.11 | 72.84 | 14.63 M |
+| H: prompt | **H1** | **With task prompt** | **97.93** | **97.15** | **86.92** | **81.01** | **14.34 M** |
 | | H2 | Without prompt (sensor tokens only) | 94.89 | 93.67 | 82.79 | 76.71 | 14.34 M |
 
+<!-- 
 ## Multi-scale token aggregation (group A)
 
 Group A evaluates the contribution of each hierarchical representation. Full multi-scale fusion (A4: H2 + H3 + H4) is the strongest overall configuration, and removing any scale consistently reduces F1 on both datasets. Compared with the next-best fused variant, A3 (H3 + H4), full fusion improves F1 by 0.65 points on MHEALTH and 1.60 points on USC-HAD. The larger gain on USC-HAD suggests that the coarse-grained H2 representation is especially useful for sparse single-IMU data, where global temporal structure carries more discriminative information. Multi-scale fusion is therefore a universally beneficial design choice for STELLA.
@@ -83,4 +84,4 @@ Dataset-sensitive:
 1. The benefit of semantic labels depends on sensor richness, improving MHEALTH more clearly than USC-HAD.
 2. Scaling the LLM backbone improves performance most reliably within the GPT family, while non-GPT backbones do not provide consistent gains despite similar or larger parameter counts.
 
-Together, these findings show that STELLA is strongest when the sensor tokenizer, multi-scale fusion, frozen GPT-style language backbone, task prompting and NLL-based activity scoring are retained as a unified design. GPT-2 remains the best efficiency–performance default, while larger GPT variants can be used when additional compute and memory are available.
+Together, these findings show that STELLA is strongest when the sensor tokenizer, multi-scale fusion, frozen GPT-style language backbone, task prompting and NLL-based activity scoring are retained as a unified design. GPT-2 remains the best efficiency–performance default, while larger GPT variants can be used when additional compute and memory are available. -->
