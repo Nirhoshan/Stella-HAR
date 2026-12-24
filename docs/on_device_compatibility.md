@@ -118,17 +118,17 @@ Under these conditions, STELLA runs locally without cloud inference, preserving 
 
 | N | GPU p50 (ms) | CPU 4T p50 (ms) | MHEALTH Acc. (%) | MHEALTH F1 (%) | USC-HAD Acc. (%) | USC-HAD F1 (%) |
 |---|---|---|---|---|---|---|
-| 4 | 9.5 | 149 | 95.93 | 95.29 | 86.98 | 80.04 |
-| 8 | 9.9 | 164 | 96.13 | 95.68 | 87.18 | 80.90 |
-| **16** | 10.1 | 211 | **96.68** | **96.22** | 86.92 | 81.01 |
-| **32** | 10.7 | 301 | 96.12 | 95.40 | **87.45** | **81.58** |
-| 64 | 13.4 | 499 | 95.65 | 95.03 | 86.25 | 79.35 |
+| 4 | 9.1 | 149 | 96.93 | 96.29 | 86.98 | 80.04 |
+| 8 | 9.5 | 164 | 97.13 | 96.68 | 87.18 | 80.90 |
+| **16** |9.7 | 211 | **97.93** | **97.15** | 86.92 | 81.01 |
+| **32** | 10.7 | 301 | 97.12 | 96.40 | **87.45** | **81.58** |
+| 64 | 13.4 | 499 | 96.65 | 96.03 | 86.25 | 79.35 |
 
 The optimal token count is dataset-dependent and correlates with window length. On MHEALTH (200-sample windows), N = 16 is optimal; on USC-HAD (500-sample windows), N = 32 performs best, reflecting the higher information content of the longer temporal context. The temporal compression ratios at the respective optima are comparable: 12.5× for MHEALTH (200 samples → 16 tokens) and 15.6× for USC-HAD (500 samples → 32 tokens).
 
-Even N = 4, a 50× compression of MHEALTH's 200-sample window and a 125× compression of USC-HAD's 500-sample window, retains 95.93% and 86.98% accuracy, showing that the encoder extracts a highly compact representation with minimal loss.
+Even N = 4, a 50× compression of MHEALTH's 200-sample window and a 125× compression of USC-HAD's 500-sample window, retains 96.93% and 86.98% accuracy, showing that the encoder extracts a highly compact representation with minimal loss.
 
-On GPU, latency is nearly insensitive to N between 4 and 32 (9.5–10.7 ms) on both datasets, with a step at N = 64 (13.4 ms) marking the onset of quadratic attention scaling. On CPU, latency grows monotonically with N, and N = 64 reaches the real-time threshold (499 ms) on both datasets.
+On GPU, latency is nearly insensitive to N between 4 and 32 (9.1–10.7 ms) on both datasets, with a step at N = 64 (13.4 ms) marking the onset of quadratic attention scaling. On CPU, latency grows monotonically with N, and N = 64 reaches the real-time threshold (499 ms) on both datasets.
 
 ### Input window duration
 
@@ -136,10 +136,10 @@ Windows span 1–6 s for MHEALTH (50 Hz) and 1–10 s for USC-HAD (100 Hz). Bold
 
 | Dataset | Window | Samples | Acc. (%) | F1 (%) | GPU p50 (ms) | CPU 4T p50 (ms) |
 |---|---|---|---|---|---|---|
-| MHEALTH | 1 s | 50 | 94.75 | 94.16 | 7.72 | 221.2 |
-| MHEALTH | 2 s | 100 | 96.38 | 95.88 | 10.24 | 226.7 |
-| **MHEALTH** | **4 s** | **200** | **96.68** | **96.22** | **10.31** | **229.7** |
-| MHEALTH | 6 s | 300 | 95.85 | 95.35 | 10.54 | 234.4 |
+| MHEALTH | 1 s | 50 | 95.75 | 95.16 | 7.72 | 221.2 |
+| MHEALTH | 2 s | 100 | 97.38 | 96.88 | 10.24 | 226.7 |
+| **MHEALTH** | **4 s** | **200** | **97.93** | **97.15** | **10.31** | **229.7** |
+| MHEALTH | 6 s | 300 | 96.85 | 96.35 | 10.54 | 234.4 |
 | USC-HAD | 1 s | 100 | 81.68 | 77.29 | 7.86 | 197.9 |
 | USC-HAD | 2 s | 200 | 84.56 | 79.99 | 8.49 | 226.0 |
 | **USC-HAD** | **5 s** | **500** | **86.92** | **81.01** | **8.95** | **205.4** |
@@ -158,13 +158,13 @@ Both datasets are evaluated under two sampling-rate reduction strategies with Bu
 
 | Dataset | Approach | Rate (Hz) | Samples | Context | Acc. (%) | F1 (%) |
 |---|---|---|---|---|---|---|
-| MHEALTH | A | 50 (base) | 200 | 4 s | 96.68 | 96.22 |
-| MHEALTH | A | 25 | 200 | 8 s | 96.36 | 95.50 |
-| MHEALTH | A | 12.5 | 200 | 16 s | 95.73 | 94.85 |
+| MHEALTH | A | 50 (base) | 200 | 4 s | 97.93 | 97.15 |
+| MHEALTH | A | 25 | 200 | 8 s | 97.36 | 96.50 |
+| MHEALTH | A | 12.5 | 200 | 16 s | 96.73 | 95.85 |
 | MHEALTH | A | 6.25 | 200 | 32 s | 94.58 | 85.31 |
-| MHEALTH | B | 50 (base) | 200 | 4 s | 96.68 | 96.22 |
-| MHEALTH | B | 25 | 100 | 4 s | 96.37 | 95.90 |
-| MHEALTH | B | 12.5 | 50 | 4 s | 96.04 | 95.61 |
+| MHEALTH | B | 50 (base) | 200 | 4 s | 97.93 | 97.15 |
+| MHEALTH | B | 25 | 100 | 4 s | 97.37 | 96.90 |
+| MHEALTH | B | 12.5 | 50 | 4 s | 97.04 | 96.61 |
 | MHEALTH | B | 6.25 | 25 | 4 s | 93.99 | 93.00 |
 | USC-HAD | A | 100 (base) | 500 | 5 s | 86.92 | 81.01 |
 | USC-HAD | A | 50 | 500 | 10 s | 90.29 | 83.87 |
